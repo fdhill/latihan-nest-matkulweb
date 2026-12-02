@@ -1,0 +1,21 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Student {
+  id       String   @id @default(uuid())
+  name     String   @db.VarChar(200)
+  email    String   @unique @db.VarChar(200)
+  major    String   @db.VarChar(200)
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("students")
+}
